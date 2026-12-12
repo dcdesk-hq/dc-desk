@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Invoice Generator - DC Desk</title>
+<meta name="description" content="Turn the order export you download from Seller Central into clean invoice PDFs, in English or Arabic. Runs offline in your browser. No account, no upload.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231f426e'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='4' y='4' width='4.6' height='4.6' rx='1'/%3E%3Crect x='9.7' y='4' width='4.6' height='4.6' rx='1'/%3E%3Crect x='15.4' y='4' width='4.6' height='4.6' rx='1'/%3E%3Crect x='4' y='15.4' width='4.6' height='4.6' rx='1'/%3E%3Crect x='9.7' y='15.4' width='4.6' height='4.6' rx='1'/%3E%3Crect x='15.4' y='15.4' width='4.6' height='4.6' rx='1'/%3E%3C/g%3E%3Cg fill='%23f0a11a'%3E%3Crect x='4' y='9.7' width='4.6' height='4.6' rx='1'/%3E%3Crect x='9.7' y='9.7' width='4.6' height='4.6' rx='1'/%3E%3Crect x='15.4' y='9.7' width='4.6' height='4.6' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect width="24" height="24" rx="5" fill="#1f426e"/>
+      <g fill="#ffffff">
+        <rect x="4" y="4" width="4.6" height="4.6" rx="1"/>
+        <rect x="9.7" y="4" width="4.6" height="4.6" rx="1"/>
+        <rect x="15.4" y="4" width="4.6" height="4.6" rx="1"/>
+        <rect x="4" y="15.4" width="4.6" height="4.6" rx="1"/>
+        <rect x="9.7" y="15.4" width="4.6" height="4.6" rx="1"/>
+        <rect x="15.4" y="15.4" width="4.6" height="4.6" rx="1"/>
+      </g>
+      <g fill="#f0a11a">
+        <rect x="4" y="9.7" width="4.6" height="4.6" rx="1"/>
+        <rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1"/>
+        <rect x="15.4" y="9.7" width="4.6" height="4.6" rx="1"/>
+      </g>
+    </svg>
+    <div>
+      <div class="mark">DC Desk</div>
+      <h1 class="title">Order Invoice Generator</h1>
+    </div>
+  </div>
+  <p class="tag">Drop the order export Amazon gives you. Get one clean invoice PDF per order, in English or Arabic. Nothing is uploaded.</p>
+  <button id="trySample" class="btn ghost" type="button">Try it with sample data</button>
+</header>
+
+<main>
+  <div class="col">
+    <section class="card">
+      <h2><span class="step">1</span> Load your order export</h2>
+      <div id="drop" class="drop">
+        <strong>Drop the file here</strong>
+        <span>or <button id="pick" class="link" type="button">choose a file</button> &middot; the .txt or .csv you download from Seller Central</span>
+        <input type="file" id="file" accept=".txt,.csv,.tsv,text/plain,text/csv" hidden>
+      </div>
+      <details class="paste">
+        <summary>or paste the rows instead</summary>
+        <textarea id="paste" spellcheck="false" placeholder="order-id&#9;item-price&#9;quantity-purchased&#10;114-8821374-2219043&#9;42.90&#9;1"></textarea>
+        <button id="usePaste" class="btn small" type="button">Use pasted rows</button>
+      </details>
+      <div id="status" class="status">No file loaded yet.</div>
+      <p class="hint"><button id="sample" class="link" type="button">Try it with a sample export</button></p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Your business details</h2>
+      <div class="field">
+        <label class="f" for="sellerName">Business or seller name</label>
+        <input type="text" id="sellerName" placeholder="Northline Supply Co." autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="f" for="sellerAddress">Address (one line each)</label>
+        <textarea class="addr" id="sellerAddress" placeholder="14 El Shorouk Industrial Zone&#10;Cairo, Egypt" spellcheck="false"></textarea>
+      </div>
+      <div class="row">
+        <div class="field" style="margin:0">
+          <label class="f" for="vatId">Tax / VAT ID (optional)</label>
+          <input type="text" id="vatId" placeholder="EG-100-442-889" autocomplete="off">
+        </div>
+        <div class="field" style="margin:0">
+          <label class="f">Amazon's item-price column is</label>
+          <div class="seg">
+            <label><input type="radio" name="priceMode" value="line" checked>Line total</label>
+            <label><input type="radio" name="priceMode" value="unit">Per unit</label>
+          </div>
+          <div id="priceModeNote" class="hint" hidden></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="f" for="vatMode">VAT on the invoices</label>
+        <select id="vatMode">
+          <option value="file" selected>Use the tax amounts in the export</option>
+          <option value="rate">Work VAT out at my own rate</option>
+          <option value="none">No VAT line (totals stay what the buyer paid)</option>
+        </select>
+        <div id="vatRateWrap" hidden style="margin-top:8px">
+          <div class="field" style="margin:0 0 8px">
+            <label class="f" for="vatRate">VAT rate %</label>
+            <input type="number" id="vatRate" min="0" max="100" step="0.01" placeholder="14" autocomplete="off" style="max-width:140px">
+          </div>
+          <div class="field" style="margin:0">
+            <label class="f">Prices in the export</label>
+            <div class="seg" style="max-width:330px">
+              <label><input type="radio" name="vatBasis" value="inclusive" checked>Incl. VAT</label>
+              <label><input type="radio" name="vatBasis" value="exclusive">Excl. VAT</label>
+            </div>
+          </div>
+        </div>
+        <div id="vatNote" class="hint">Tax is printed as the export reports it.</div>
+      </div>
+
+      <div class="field">
+        <label class="f" for="invoiceLang">Invoice language</label>
+        <select id="invoiceLang">
+          <option value="en" selected>English</option>
+          <option value="ar">العربية (Arabic, right to left)</option>
+        </select>
+        <div id="langNote" class="hint">English invoice.</div>
+      </div>
+
+      <div class="field">
+        <label class="f">Saudi e-invoicing QR</label>
+        <label class="chk"><input type="checkbox" id="zatcaQr"> Print a ZATCA QR code on each invoice</label>
+        <div id="qrNote" class="hint">Off. The code needs the seller name and Tax / VAT ID above.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2><span class="step">3</span> Make the invoices</h2>
+      <div class="stats">
+        <div class="stat"><b id="nOrders">0</b><span>orders</span></div>
+        <div class="stat"><b id="nLines">0</b><span>line items</span></div>
+        <div class="stat"><b id="nPages">0</b><span>documents</span></div>
+      </div>
+      <div id="totals" class="totals">Nothing loaded.</div>
+      <label class="chk"><input type="checkbox" id="summary" checked> Add a summary page at the front</label>
+      <label class="chk" id="creditWrap" hidden><input type="checkbox" id="creditNotes"><span>Add a credit note for each cancelled order (<b id="nCancelled">0</b> found)</span></label>
+      <div class="field" style="margin-top:10px">
+        <label class="f" for="footerNote">Footer note (optional)</label>
+        <input type="text" id="footerNote" placeholder="Generated from the seller's own order export." autocomplete="off">
+      </div>
+      <button id="go" class="btn primary" disabled>Generate PDF</button>
+      <div id="done" class="done"></div>
+    </section>
+
+    <section class="card note">
+      <b>Nothing leaves this device.</b> The file is read in your browser, the PDF is built in your browser, and no order data is sent anywhere or saved after you close the page. There is no account and no sign-in.
+    </section>
+  </div>
+</main>
+
+<section class="about">
+  <div class="about-col">
+    <h2>What this does</h2>
+    <p>It reads the order export you download from Seller Central and prints one invoice PDF per order: your own VAT rate or the tax amounts in the file, credit notes for cancelled orders, English or Arabic, and an optional ZATCA QR for Saudi sellers.</p>
+    <p><b>It runs offline in your browser.</b> Your file is read on your device and the PDF is built on your device. Nothing is uploaded anywhere, there is no account and no sign-in, and nothing is kept after you close the page.</p>
+    <ul class="links">
+      <li><a href="https://payhip.com/b/zEX8j">Free pack: document numbering tool and Excel register (English)</a></li>
+      <li><a href="https://payhip.com/b/PAQJn" lang="ar" dir="rtl">الحزمة المجانية: أداة ترقيم المستندات وسجل Excel</a></li>
+      <li><a href="index.html">DocNumber Builder: the document numbering tool on this site</a></li>
+      <li><a href="https://payhip.com/DCDesk">DC Desk store</a></li>
+    </ul>
+    <p class="fine">Independent tool built by DC Desk. Not affiliated with, endorsed by, or supported by Amazon. The sample data on this page is made up.</p>
+  </div>
+  <div class="about-col ar" lang="ar" dir="rtl">
+    <h2>ما تفعله الأداة</h2>
+    <p>تقرأ ملف تصدير الطلبات الذي تنزّله من Seller Central، وتُخرج فاتورة PDF لكل طلب: ضريبة القيمة المضافة بمعدلك أو كما هي في الملف، وإشعارات دائنة للطلبات الملغاة، بالإنجليزية أو العربية، مع رمز QR لهيئة الزكاة والضريبة والجمارك اختياريًا للبائعين في السعودية.</p>
+    <p><b>تعمل دون إنترنت داخل متصفحك.</b> يُقرأ ملفك على جهازك ويُبنى ملف الـ PDF على جهازك. لا يُرسل أي شيء إلى أي مكان، ولا يوجد حساب ولا تسجيل دخول، ولا يُحفظ شيء بعد إغلاق الصفحة.</p>
+    <p class="fine">أداة مستقلة من DC Desk، وليست تابعة لأمازون ولا معتمدة منها. البيانات في المثال مُختلقة.</p>
+  </div>
+</section>
+
+<script src="pdf.js"></script>
+<script src="qrcode.js"></script>
+<script src="zatca.js"></script>
+<script src="csv.js"></script>
+<script src="invoice.js"></script>
+<script src="noto-arabic.js"></script>
+<script src="arabic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
