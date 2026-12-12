@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy, DocNumber Builder - DC Desk</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--brand:#1f3a5f;--brand-2:#2a7f8f;--soft:#eef4f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.mark{width:44px;height:44px;border-radius:10px;background:#1f426e;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:8px}
+.mark i{background:#fff;border-radius:1px}
+.mark i.mid{background:#f0a11a}
+h1{font-size:22px;margin:0}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+h2{font-size:16px;margin:26px 0 8px}
+p,li{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+ul{padding-left:20px;margin:8px 0}
+.note{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--brand)}
+footer{margin-top:26px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--brand-2);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i class="mid"></i><i class="mid"></i><i class="mid"></i><i></i><i></i><i></i></div>
+    <h1>Privacy statement<small>DocNumber Builder for Chrome, version 1.0.0, 12 December 2026</small></h1>
+  </header>
+  <div class="card">
+    <p class="note">DocNumber Builder does not collect, transmit or share any data. Everything it does happens inside your browser, on your device.</p>
+
+    <h2>What the extension does with your data</h2>
+    <ul>
+      <li>Nothing leaves the browser. The code makes no network requests: no fetch, no XMLHttpRequest, no WebSocket, no remote script. The Excel engine is bundled inside the package, so the tool works with the network switched off.</li>
+      <li>The extension asks for no permissions and no host permissions. It cannot read or change the pages you visit.</li>
+      <li>The numbers you add are stored in the browser's own storage for this extension (localStorage, key <b>docnumber.v1</b>) on this device. They are not uploaded anywhere.</li>
+      <li>The Excel export and the JSON backup are files the browser saves to your downloads folder. You create them, on your machine.</li>
+      <li>There is no account, no sign-in, no analytics, no telemetry and no third-party service.</li>
+      <li>The only links out go to the DC Desk store (payhip.com/DCDesk). They open in a new tab when you click them, and that site has its own privacy terms.</li>
+      <li>No data is sold, rented or shared with anyone. The developer never receives any of it.</li>
+    </ul>
+
+    <h2>How long your register is kept, and how to delete it</h2>
+    <p>Your register stays in this browser until you delete it. Remove numbers one at a time in the tool, use Clear all, or remove the extension, which deletes its stored data. Clearing browsing data for extensions also removes it. Export or back up first if you want to keep the numbers.</p>
+
+    <h2>What the Chrome Web Store listing declares</h2>
+    <ul>
+      <li>Data collected: none.</li>
+      <li>Remote code: none.</li>
+      <li>Single purpose: building project document numbers and keeping a register of them.</li>
+    </ul>
+
+    <h2>Changes</h2>
+    <p>If a future version ever handles data differently, this page will be updated before that version is published, and the change will be described in the listing.</p>
+
+    <h2>Contact</h2>
+    <p>dcdesk.support@gmail.com</p>
+  </div>
+  <footer>DC Desk &middot; <a href="https://dcdesk-hq.github.io/dc-desk/">DocNumber Builder</a> &middot; <a href="https://payhip.com/DCDesk">payhip.com/DCDesk</a></footer>
+</div>
+</body>
+</html>
