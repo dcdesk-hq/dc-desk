@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dcdesk-hq.github.io/dc-desk/sitemap.xml

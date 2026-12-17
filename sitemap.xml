@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dcdesk-hq.github.io/dc-desk/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dcdesk-hq.github.io/dc-desk/guides/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://dcdesk-hq.github.io/dc-desk/guides/transmittal-log.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dcdesk-hq.github.io/dc-desk/guides/document-numbering.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dcdesk-hq.github.io/dc-desk/guides/rfi-ncr-log.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dcdesk-hq.github.io/dc-desk/invoices.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
