@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmittal log template: what to record and how to number it</title>
+<meta name="description" content="The fields a transmittal log needs, a numbering scheme that holds up in an audit, and the five mistakes that make a transmittal trail useless.">
+<link rel="canonical" href="https://dcdesk-hq.github.io/dc-desk/guides/transmittal-log.html">
+<meta property="og:title" content="Transmittal log template: what to record and how to number it">
+<meta property="og:description" content="The fields a transmittal log needs, a numbering scheme that holds up in an audit, and the mistakes that make a transmittal trail useless.">
+<meta property="og:type" content="article">
+<style>
+:root{--navy:#0f2740;--amber:#f0a500;--ink:#1c2733;--muted:#5b6b7c;--line:#e3e8ee;--bg:#f7f9fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:600;letter-spacing:.2px}
+header .amber{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:40px 20px 24px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 12px;color:var(--navy)}
+h2{font-size:1.3rem;margin:36px 0 10px;color:var(--navy)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:1.1rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef2f6;font-weight:600}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.9em}
+.callout{background:#fff;border-left:4px solid var(--amber);padding:14px 16px;margin:20px 0;border-radius:0 6px 6px 0}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+a{color:#12507e}
+footer{max-width:760px;margin:0 auto;padding:24px 20px 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer a{color:#12507e}
+.guides{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:26px 0}
+.guides h2{margin-top:0}
+</style>
+</head>
+<body>
+<header><a href="/dc-desk/">DC Desk <span class="amber">/</span> free document-control tools</a></header>
+<main>
+<h1>Transmittal log template: what to record and how to number it</h1>
+<p class="lede">A transmittal is the record that a document left one party and reached another. When someone asks "when did we send drawing S-204 rev C, and who received it?", the transmittal log is the only thing that answers. Here is what belongs in it, how to number it, and where most logs fail.</p>
+
+<h2>One transmittal, one issue event</h2>
+<p>A transmittal covers one or more documents sent from one party to another on one date for one purpose. That is the whole unit. If you send three drawings for review today and two more for construction tomorrow, that is two transmittals, not one with a mixed purpose.</p>
+<p>Keeping that definition tight is what makes the log searchable later. Loosen it and you get one row that means five things, which is the same as no record at all.</p>
+
+<h2>The fields a transmittal log needs</h2>
+<table>
+<tr><th>Field</th><th>Why it matters</th></tr>
+<tr><td>Transmittal number</td><td>The unique key. Everything else is found through it.</td></tr>
+<tr><td>Date issued</td><td>Starts the review clock and any contractual response period.</td></tr>
+<tr><td>From / To</td><td>Originator code and recipient. Both parties, not just the recipient.</td></tr>
+<tr><td>Purpose</td><td>For approval, for information, for construction, for review, as-built. One per transmittal.</td></tr>
+<tr><td>Documents covered</td><td>Number, revision and title for each document, as a list under the transmittal.</td></tr>
+<tr><td>Response required by</td><td>The date you expect the reply. Without it, nothing is late.</td></tr>
+<tr><td>Response received</td><td>Date and reference of the reply. This is the field people skip.</td></tr>
+<tr><td>Status</td><td>Open or closed. An open transmittal is an outstanding obligation.</td></tr>
+</table>
+<p>Two of those fields do most of the work: the document list with revisions, and the response date. A log with a transmittal number and a date but no revision list cannot prove what was actually sent.</p>
+
+<h2>Numbering: project, type, direction, originator, sequence</h2>
+<p>The scheme that survives handovers is built from fixed parts in a fixed order, for example:</p>
+<p><code>DEMO-TRN-OUT-ACME-0001</code></p>
+<ul>
+<li><strong>DEMO</strong> - project code</li>
+<li><strong>TRN</strong> - document type, transmittal</li>
+<li><strong>OUT</strong> - direction: outgoing. Incoming transmittals use IN.</li>
+<li><strong>ACME</strong> - originator code of the party issuing it</li>
+<li><strong>0001</strong> - sequence, never reused</li>
+</ul>
+<p>Three rules make the scheme hold:</p>
+<ol>
+<li><strong>Never reuse a number.</strong> A cancelled transmittal keeps its number and is marked cancelled. A re-issue gets the next number and references the one it replaces.</li>
+<li><strong>The sequence does not restart.</strong> Not per month, not per package, not when a new document controller takes over. Restarts are how duplicate numbers appear two years later.</li>
+<li><strong>Direction is only for correspondence.</strong> Drawings and reports do not need IN/OUT; letters and transmittals do.</li>
+</ol>
+
+<h2>Five mistakes that make a transmittal trail useless</h2>
+<ol>
+<li><strong>Logging the cover note instead of the documents.</strong> The transmittal number is logged, the drawings inside it are not. Later nobody can prove which revision went out.</li>
+<li><strong>Mixed purposes.</strong> One transmittal for approval and for information means the approval clock is ambiguous for half the documents in it.</li>
+<li><strong>No response field.</strong> Transmittals go out and never come back on paper. If the log cannot show what is still open, nobody chases it.</li>
+<li><strong>Re-issues without a reference.</strong> Rev C issued as a fresh transmittal with no link to the one that carried Rev B breaks the chain.</li>
+<li><strong>Log and files numbered differently.</strong> If the PDF in the folder is not named with the transmittal number, finding the evidence takes an afternoon.</li>
+</ol>
+
+<div class="callout">
+<p><strong>Free tools.</strong> The <a href="https://dcdesk-hq.github.io/dc-desk/">DocNumber Builder</a> generates numbers in the project-type-direction-originator-sequence format and keeps a register you can export to Excel. It runs in the browser with no account and no upload. The free pack on the store also includes an Excel document register.</p>
+</div>
+
+<h2>Setting it up in Excel</h2>
+<p>Two sheets are enough to start: a transmittal sheet (one row per transmittal) and a documents sheet (one row per document per transmittal, linked by transmittal number). Everything you need to report later - open transmittals, documents awaiting approval, average response time - is a pivot away from those two tables.</p>
+<p>What breaks in Excel is not the layout, it is the numbering: someone copies a row, the number comes with it, and the duplicate is invisible until an audit. Generate numbers from a tool or a formula that reads the last used sequence, and keep the register separate from the working sheet.</p>
+
+<div class="guides">
+<h2>Related guides</h2>
+<ul>
+<li><a href="/dc-desk/guides/document-numbering.html">Document numbering convention that survives an audit</a></li>
+<li><a href="/dc-desk/guides/rfi-ncr-log.html">RFI and NCR logs: the fields that actually get used</a></li>
+<li><a href="/dc-desk/guides/">All guides and free tools</a></li>
+</ul>
+</div>
+</main>
+<footer>
+<p>DC Desk makes document-control templates and offline tools for project teams, in English and Arabic. <a href="https://payhip.com/DCDesk">Store</a> &middot; <a href="https://www.etsy.com/shop/DCDeskStudio">Etsy</a> &middot; <a href="https://www.youtube.com/@DCDesk">YouTube</a></p>
+<p>Examples use made-up project and company codes. No real project data appears on this page.</p>
+</footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Transmittal log template: what to record and how to number it","description":"The fields a transmittal log needs, a numbering scheme that holds up in an audit, and the mistakes that make a transmittal trail useless.","author":{"@type":"Organization","name":"DC Desk"},"publisher":{"@type":"Organization","name":"DC Desk"},"mainEntityOfPage":"https://dcdesk-hq.github.io/dc-desk/guides/transmittal-log.html"}
+</script>
+</body>
+</html>

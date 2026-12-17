@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFI and NCR log: the fields that actually get used</title>
+<meta name="description" content="How to structure an RFI log and an NCR register: the fields worth tracking, the two numbers that matter, and the mistakes that turn a log into paperwork.">
+<link rel="canonical" href="https://dcdesk-hq.github.io/dc-desk/guides/rfi-ncr-log.html">
+<meta property="og:title" content="RFI and NCR log: the fields that actually get used">
+<meta property="og:description" content="How to structure an RFI log and an NCR register: the fields worth tracking, the two numbers that matter, and the mistakes that turn a log into paperwork.">
+<meta property="og:type" content="article">
+<style>
+:root{--navy:#0f2740;--amber:#f0a500;--ink:#1c2733;--muted:#5b6b7c;--line:#e3e8ee;--bg:#f7f9fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:600;letter-spacing:.2px}
+header .amber{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:40px 20px 24px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 12px;color:var(--navy)}
+h2{font-size:1.3rem;margin:36px 0 10px;color:var(--navy)}
+p{margin:0 0 14px}
+.lede{font-size:1.1rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef2f6;font-weight:600}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.9em}
+.callout{background:#fff;border-left:4px solid var(--amber);padding:14px 16px;margin:20px 0;border-radius:0 6px 6px 0}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+a{color:#12507e}
+footer{max-width:760px;margin:0 auto;padding:24px 20px 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer a{color:#12507e}
+.guides{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:26px 0}
+.guides h2{margin-top:0}
+</style>
+</head>
+<body>
+<header><a href="/dc-desk/">DC Desk <span class="amber">/</span> free document-control tools</a></header>
+<main>
+<h1>RFI and NCR logs: the fields that actually get used</h1>
+<p class="lede">An RFI log that only counts requests tells you nothing. The value is in how long each one stayed open, who it sat with, and what it cost. Same for nonconformance: the register matters when it shows the cost of rework, not when it lists complaints.</p>
+
+<h2>Two different records, two different jobs</h2>
+<p>An <strong>RFI</strong> (request for information) is a question that needs an answer before work can proceed: a detail missing from a drawing, a conflict between two documents, a clarification on a specification. It is a communication record with a clock on it.</p>
+<p>An <strong>NCR</strong> (nonconformance report) records work, material or documentation that does not meet the requirement, and the disposition that closes it: rework, repair, use as is, reject. It is a quality record with a cost attached.</p>
+<p>They get merged into one spreadsheet because both are "issues". That is the first mistake. They have different owners, different closure rules and different reporting.</p>
+
+<h2>RFI log: the fields worth keeping</h2>
+<table>
+<tr><th>Field</th><th>What it is for</th></tr>
+<tr><td>RFI number</td><td>Unique, sequential, never reused.</td></tr>
+<tr><td>Date raised</td><td>Starts the clock.</td></tr>
+<tr><td>Raised by / discipline</td><td>Who needs the answer and where the gap sits.</td></tr>
+<tr><td>Subject</td><td>One line someone can search for later.</td></tr>
+<tr><td>Addressed to</td><td>The party who owes the answer. It is not always the designer.</td></tr>
+<tr><td>Response required by</td><td>What makes "late" measurable.</td></tr>
+<tr><td>Date answered</td><td>Closes the clock. Days open is a subtraction, not a manual entry.</td></tr>
+<tr><td>Cost impact / time impact</td><td>Yes, no, or under review. This is what turns a log into a commercial record.</td></tr>
+<tr><td>Status</td><td>Open, answered, closed, withdrawn.</td></tr>
+</table>
+
+<h2>NCR register: the fields worth keeping</h2>
+<table>
+<tr><th>Field</th><th>What it is for</th></tr>
+<tr><td>NCR number</td><td>Unique and separate from the RFI series.</td></tr>
+<tr><td>Date raised / raised by</td><td>Who found it and when.</td></tr>
+<tr><td>Description of nonconformance</td><td>What is wrong, in terms someone can verify.</td></tr>
+<tr><td>Requirement not met</td><td>The specification, drawing or procedure it violates. Without this an NCR is an opinion.</td></tr>
+<tr><td>Disposition</td><td>Rework, repair, use as is, reject. Requires the authority who accepted it.</td></tr>
+<tr><td>Cost of poor quality</td><td>Rework hours, material, delay. The number that makes management act.</td></tr>
+<tr><td>Verification / closure date</td><td>Who confirmed the fix and when.</td></tr>
+</table>
+
+<h2>The two numbers that matter</h2>
+<p><strong>Average days open</strong> for RFIs, and the count of RFIs past their required date. A log with a hundred closed RFIs and an average of four days is a healthy project. Twenty open ones averaging thirty days is a project about to lose money on delay.</p>
+<p><strong>Cost of poor quality</strong> for NCRs, accumulated by month and by cause. Once that number is on one page, the conversation about prevention changes.</p>
+
+<h2>Mistakes that turn a log into paperwork</h2>
+<ol>
+<li><strong>One combined register.</strong> RFIs and NCRs share a sheet, so neither total is trustworthy.</li>
+<li><strong>Days open typed by hand.</strong> It goes stale the day after. Compute it from the dates.</li>
+<li><strong>Closure without a disposition.</strong> An NCR marked closed with no record of what was decided is an open NCR with better filing.</li>
+<li><strong>No requirement cited.</strong> "Workmanship below standard" cannot be defended later.</li>
+<li><strong>Cost impact left blank.</strong> Blank reads as zero, and zero reads as harmless.</li>
+<li><strong>Copying rows to add a new entry.</strong> In Excel that carries the number with it, and duplicates only surface in an audit.</li>
+</ol>
+
+<div class="callout">
+<p><strong>Free starting point.</strong> The <a href="https://dcdesk-hq.github.io/dc-desk/">DocNumber Builder</a> gives you consistent numbers for RFIs, NCRs and correspondence, with a register you can export to Excel. The store's free pack includes an Excel document register to hold the rows.</p>
+</div>
+
+<h2>Multi-project logs</h2>
+<p>If you run more than one project, keep one workbook with a project column rather than one file per project. Separate files get out of sync, and the summary nobody can produce is the one management asks for. Number per project, report across projects.</p>
+
+<div class="guides">
+<h2>Related guides</h2>
+<ul>
+<li><a href="/dc-desk/guides/transmittal-log.html">Transmittal log template: what to record and how to number it</a></li>
+<li><a href="/dc-desk/guides/document-numbering.html">Document numbering convention that survives an audit</a></li>
+<li><a href="/dc-desk/guides/">All guides and free tools</a></li>
+</ul>
+</div>
+</main>
+<footer>
+<p>DC Desk makes document-control templates and offline tools for project teams, in English and Arabic. <a href="https://payhip.com/DCDesk">Store</a> &middot; <a href="https://www.etsy.com/shop/DCDeskStudio">Etsy</a> &middot; <a href="https://www.youtube.com/@DCDesk">YouTube</a></p>
+<p>Examples use made-up project and company codes. No real project data appears on this page.</p>
+</footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"RFI and NCR logs: the fields that actually get used","description":"How to structure an RFI log and an NCR register: the fields worth tracking, the two numbers that matter, and the mistakes that turn a log into paperwork.","author":{"@type":"Organization","name":"DC Desk"},"publisher":{"@type":"Organization","name":"DC Desk"},"mainEntityOfPage":"https://dcdesk-hq.github.io/dc-desk/guides/rfi-ncr-log.html"}
+</script>
+</body>
+</html>

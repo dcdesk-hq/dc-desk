@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document numbering convention that survives an audit</title>
+<meta name="description" content="How to build a project document numbering scheme: the parts, the rules, revision handling, and how to fix a scheme that already went wrong.">
+<link rel="canonical" href="https://dcdesk-hq.github.io/dc-desk/guides/document-numbering.html">
+<meta property="og:title" content="Document numbering convention that survives an audit">
+<meta property="og:description" content="How to build a project document numbering scheme: the parts, the rules, revision handling, and how to fix one that already went wrong.">
+<meta property="og:type" content="article">
+<style>
+:root{--navy:#0f2740;--amber:#f0a500;--ink:#1c2733;--muted:#5b6b7c;--line:#e3e8ee;--bg:#f7f9fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:600;letter-spacing:.2px}
+header .amber{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:40px 20px 24px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 12px;color:var(--navy)}
+h2{font-size:1.3rem;margin:36px 0 10px;color:var(--navy)}
+p{margin:0 0 14px}
+.lede{font-size:1.1rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef2f6;font-weight:600}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--navy);color:#fff;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:.92rem}
+.callout{background:#fff;border-left:4px solid var(--amber);padding:14px 16px;margin:20px 0;border-radius:0 6px 6px 0}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+a{color:#12507e}
+footer{max-width:760px;margin:0 auto;padding:24px 20px 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer a{color:#12507e}
+.guides{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:26px 0}
+.guides h2{margin-top:0}
+</style>
+</head>
+<body>
+<header><a href="/dc-desk/">DC Desk <span class="amber">/</span> free document-control tools</a></header>
+<main>
+<h1>Document numbering: a convention that survives an audit</h1>
+<p class="lede">A document number is the only thing that stays with a drawing, a letter or a report from the day it is created until it is handed over. Most numbering schemes fail slowly: a duplicate here, a missing revision there, and three years later nobody can prove which file was approved. These are the parts and rules that hold.</p>
+
+<h2>What a document number has to answer</h2>
+<p>Anyone holding the number, without opening the file, should be able to tell: which project, what kind of document, who issued it, and where it sits in the sequence. Everything else - title, revision, status - belongs to the document, not to the number.</p>
+
+<h2>The parts, in order</h2>
+<table>
+<tr><th>Part</th><th>Example</th><th>Notes</th></tr>
+<tr><td>Project code</td><td><code>DEMO</code></td><td>Short, fixed for the life of the project. Never reused on another project.</td></tr>
+<tr><td>Discipline or type</td><td><code>CVL</code>, <code>LTR</code>, <code>RPT</code></td><td>Pick one axis. Mixing discipline and document type in the same slot creates codes nobody can remember.</td></tr>
+<tr><td>Originator</td><td><code>ACME</code></td><td>Who produced it. On a multi-party project this is what separates your document from the contractor's.</td></tr>
+<tr><td>Sequence</td><td><code>0001</code></td><td>Zero-padded so sorting works. One sequence per project and type, never restarting.</td></tr>
+<tr><td>Revision</td><td><code>P01</code> or <code>Rev C</code></td><td>Separate from the number, or appended to it, but always handled the same way.</td></tr>
+</table>
+<p>A working format, with direction added only for correspondence:</p>
+<pre>DEMO-LTR-OUT-ACME-0001   outgoing letter, first in the series
+DEMO-CVL-ACME-0142       drawing 142 from ACME, revision held separately
+DEMO-RPT-ACME-0007       report 7</pre>
+
+<h2>Seven rules</h2>
+<ol>
+<li><strong>One number, one document, for life.</strong> The number does not change when the revision does. If the number changes, every reference to it breaks.</li>
+<li><strong>Revisions are attributes, not new numbers.</strong> Rev C of drawing 0142 is still 0142. Only a genuinely new document gets a new number.</li>
+<li><strong>Never reuse a number.</strong> A deleted or cancelled document leaves a gap. Gaps are fine; duplicates are not.</li>
+<li><strong>Sequence does not restart</strong> per month, per package or per new team member.</li>
+<li><strong>Codes live in a register, not in memory.</strong> One controlled list of project, discipline and originator codes, with an owner and a date. Everyone numbers from that list.</li>
+<li><strong>The file name carries the number.</strong> If the PDF is called <em>final_v7</em>, the number on the cover is doing nothing.</li>
+<li><strong>Status is not in the number.</strong> Approved, for review, superseded - those change; the number does not.</li>
+</ol>
+
+<h2>Revision handling</h2>
+<p>Two conventions are common: sequential letters (A, B, C) and two-digit revisions (P01, P02, C01 for construction issues). Either works if it is applied the same way across the project. What does not work is mixing them, or starting a document at Rev A and then issuing "Rev 0" from a different consultant.</p>
+<p>Keep a revision history on the document itself: revision, date, what changed, who approved it. The number tells you what it is; the revision history tells you what happened to it.</p>
+
+<h2>Fixing a scheme that already went wrong</h2>
+<p>If duplicates and orphans already exist, do not renumber the archive. Pick a cut-off date, number everything new under the corrected scheme, and publish a mapping table for the old numbers. Renumbering history destroys the references that other people's documents already hold.</p>
+
+<div class="callout">
+<p><strong>Free tool.</strong> The <a href="https://dcdesk-hq.github.io/dc-desk/">DocNumber Builder</a> builds numbers from your own parts and codes, keeps a register you can search and export to Excel, and lets you export and share the numbering scheme so a whole team numbers the same way. It runs in the browser; nothing is uploaded and there is no account.</p>
+</div>
+
+<div class="guides">
+<h2>Related guides</h2>
+<ul>
+<li><a href="/dc-desk/guides/transmittal-log.html">Transmittal log template: what to record and how to number it</a></li>
+<li><a href="/dc-desk/guides/rfi-ncr-log.html">RFI and NCR logs: the fields that actually get used</a></li>
+<li><a href="/dc-desk/guides/">All guides and free tools</a></li>
+</ul>
+</div>
+</main>
+<footer>
+<p>DC Desk makes document-control templates and offline tools for project teams, in English and Arabic. <a href="https://payhip.com/DCDesk">Store</a> &middot; <a href="https://www.etsy.com/shop/DCDeskStudio">Etsy</a> &middot; <a href="https://www.youtube.com/@DCDesk">YouTube</a></p>
+<p>Examples use made-up project and company codes. No real project data appears on this page.</p>
+</footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Document numbering: a convention that survives an audit","description":"How to build a project document numbering scheme: the parts, the rules, revision handling, and how to fix a scheme that already went wrong.","author":{"@type":"Organization","name":"DC Desk"},"publisher":{"@type":"Organization","name":"DC Desk"},"mainEntityOfPage":"https://dcdesk-hq.github.io/dc-desk/guides/document-numbering.html"}
+</script>
+</body>
+</html>
