@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترقيم المستندات في المشاريع: نظام يصمد أمام التدقيق</title>
+<meta name="description" content="كيف تبني نظام ترقيم مستندات للمشروع: الأجزاء، والقواعد السبع، والتعامل مع الإصدارات، وكيف تصلح نظاماً سبق أن اختلطت فيه الأرقام.">
+<link rel="canonical" href="https://dcdesk-hq.github.io/dc-desk/guides/ar-document-numbering.html">
+<meta property="og:title" content="ترقيم المستندات في المشاريع: نظام يصمد أمام التدقيق">
+<meta property="og:description" content="أجزاء رقم المستند، والقواعد التي تحفظه فريداً طوال عمر المشروع، وكيف تصلح نظاماً اختلطت فيه الأرقام.">
+<meta property="og:type" content="article">
+<style>
+:root{--navy:#0f2740;--amber:#f0a500;--ink:#1c2733;--muted:#5b6b7c;--line:#e3e8ee;--bg:#f7f9fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Segoe UI","Tahoma",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:600}
+header .amber{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:40px 20px 24px}
+h1{font-size:2rem;line-height:1.45;margin:0 0 12px;color:var(--navy)}
+h2{font-size:1.3rem;margin:36px 0 10px;color:var(--navy)}
+p{margin:0 0 14px}
+.lede{font-size:1.1rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+th{background:#eef2f6;font-weight:600}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.9em;direction:ltr;display:inline-block}
+pre{background:var(--navy);color:#fff;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:.92rem;direction:ltr;text-align:left}
+.callout{background:#fff;border-right:4px solid var(--amber);padding:14px 16px;margin:20px 0;border-radius:6px 0 0 6px}
+ul,ol{margin:0 0 14px;padding-right:22px}
+li{margin:0 0 7px}
+a{color:#12507e}
+footer{max-width:760px;margin:0 auto;padding:24px 20px 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer a{color:#12507e}
+.guides{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:26px 0}
+.guides h2{margin-top:0}
+</style>
+</head>
+<body>
+<header><a href="/dc-desk/">DC Desk <span class="amber">/</span> أدوات مجانية للتحكم في المستندات</a></header>
+<main>
+<h1>ترقيم المستندات: نظام يصمد أمام التدقيق</h1>
+<p class="lede">رقم المستند هو الشيء الوحيد الذي يلازم المخطط أو الخطاب أو التقرير من يوم إنشائه حتى التسليم النهائي. معظم أنظمة الترقيم لا تنهار مرة واحدة، بل تتآكل: رقم مكرر هنا، وإصدار ناقص هناك، وبعد ثلاث سنوات لا يستطيع أحد أن يثبت أي نسخة تم اعتمادها. هذه هي الأجزاء والقواعد التي تصمد.</p>
+
+<h2>ماذا يجب أن يجيب عنه الرقم</h2>
+<p>أي شخص يحمل الرقم، ودون أن يفتح الملف، يجب أن يعرف: أي مشروع، ونوع المستند، ومن أصدره، وأين يقع في التسلسل. أما العنوان والإصدار والحالة فهي صفات المستند نفسه، وليست من الرقم.</p>
+
+<h2>الأجزاء بالترتيب</h2>
+<table>
+<tr><th>الجزء</th><th>مثال</th><th>ملاحظة</th></tr>
+<tr><td>كود المشروع</td><td><code>DEMO</code></td><td>قصير وثابت طوال عمر المشروع، ولا يُعاد استخدامه في مشروع آخر.</td></tr>
+<tr><td>التخصص أو النوع</td><td><code>CVL</code> أو <code>LTR</code> أو <code>RPT</code></td><td>اختر محوراً واحداً. خلط التخصص بنوع المستند في نفس الخانة ينتج أكواداً لا يحفظها أحد.</td></tr>
+<tr><td>الجهة المصدرة</td><td><code>ACME</code></td><td>من أنتج المستند. في المشروعات متعددة الأطراف هذا ما يفصل مستندك عن مستند المقاول.</td></tr>
+<tr><td>التسلسل</td><td><code>0001</code></td><td>بأصفار بادئة حتى يعمل الترتيب. تسلسل واحد لكل مشروع ونوع، ولا يبدأ من جديد أبداً.</td></tr>
+<tr><td>الإصدار</td><td><code>P01</code> أو <code>Rev C</code></td><td>منفصل عن الرقم أو ملحق به، لكن يُدار دائماً بالطريقة نفسها.</td></tr>
+</table>
+<p>صيغة عملية، مع إضافة الاتجاه في المراسلات فقط:</p>
+<pre>DEMO-LTR-OUT-ACME-0001   خطاب صادر، أول الخطابات
+DEMO-CVL-ACME-0142       مخطط رقم 142 من ACME، والإصدار منفصل
+DEMO-RPT-ACME-0007       تقرير رقم 7</pre>
+
+<h2>سبع قواعد</h2>
+<ol>
+<li><strong>رقم واحد لمستند واحد، طوال حياته.</strong> الرقم لا يتغير بتغير الإصدار. وإن تغير الرقم، انقطعت كل الإشارات إليه في المستندات الأخرى.</li>
+<li><strong>الإصدار صفة، وليس رقماً جديداً.</strong> الإصدار C من المخطط 0142 يبقى 0142. المستند الجديد فعلاً هو وحده الذي يأخذ رقماً جديداً.</li>
+<li><strong>لا يُعاد استخدام رقم أبداً.</strong> المستند المحذوف أو الملغى يترك فراغاً. الفراغ مقبول، والتكرار غير مقبول.</li>
+<li><strong>التسلسل لا يبدأ من جديد</strong> كل شهر، ولا مع كل حزمة مستندات، ولا عند تغير مسؤول التحكم في المستندات.</li>
+<li><strong>الأكواد في سجل محكوم، لا في الذاكرة.</strong> قائمة واحدة لأكواد المشروع والتخصص والجهات المصدرة، لها مالك وتاريخ. الجميع يرقّم من هذه القائمة.</li>
+<li><strong>اسم الملف يحمل الرقم.</strong> إذا كان اسم ملف الـ PDF هو final_v7، فالرقم المكتوب على الغلاف لا يفعل شيئاً.</li>
+<li><strong>الحالة ليست جزءاً من الرقم.</strong> معتمد، للمراجعة، ملغى: هذه تتغير، والرقم لا.</li>
+</ol>
+
+<h2>ملاحظات خاصة بالمشروعات العربية</h2>
+<ul>
+<li>اكتب أكواد الرقم بحروف لاتينية. الأرقام العربية الهندية (٠١٢) داخل رقم مستند تسبب مشاكل عند البحث والفرز والتصدير إلى Excel.</li>
+<li>اجعل اتجاه خلايا أرقام المستندات في Excel من اليسار إلى اليمين، حتى لا ينقلب ترتيب الأجزاء عند الطباعة.</li>
+<li>لا تخلط العربية والإنجليزية داخل نفس الجزء من الرقم. اختر لغة واحدة للأكواد، واكتب العنوان بالعربية بجانب الرقم لا داخله.</li>
+<li>في المشروعات المشتركة مع استشاريين أجانب، اتفق على أكواد الجهات المصدرة قبل أول خطاب، لا بعده.</li>
+</ul>
+
+<h2>التعامل مع الإصدارات</h2>
+<p>هناك عرفان شائعان: الحروف المتتابعة (A، B، C)، أو إصدارات رقمية (P01، P02، وC01 لإصدارات التنفيذ). أي منهما يصلح إذا طُبق بالطريقة نفسها على المشروع كله. ما لا يصلح هو خلطهما، أو أن يبدأ مستند بالإصدار A ثم يصدر «Rev 0» من استشاري آخر.</p>
+<p>احتفظ بسجل إصدارات على المستند نفسه: الإصدار، والتاريخ، وما تغير، ومن اعتمده. الرقم يخبرك بالمستند، وسجل الإصدارات يخبرك بما جرى له.</p>
+
+<h2>إصلاح نظام سبق أن اختلط</h2>
+<p>إذا كانت الأرقام المكررة واليتيمة موجودة بالفعل، فلا تُعد ترقيم الأرشيف. حدد تاريخ قطع، ورقّم كل ما هو جديد بالنظام المصحح، وانشر جدول مطابقة للأرقام القديمة. إعادة ترقيم التاريخ تهدم الإشارات الموجودة في مستندات الآخرين.</p>
+
+<div class="callout">
+<p><strong>أداة مجانية.</strong> <a href="https://dcdesk-hq.github.io/dc-desk/">منشئ أرقام المستندات</a> يبني الأرقام من أجزائك وأكوادك، ويحفظ سجلاً قابلاً للبحث والتصدير إلى Excel، ويتيح تصدير نظام الترقيم ومشاركته حتى يرقّم الفريق كله بالطريقة نفسها. يعمل داخل المتصفح، ولا يُرفع أي شيء، ولا يوجد حساب ولا تسجيل دخول.</p>
+</div>
+
+<div class="guides">
+<h2>أدلة ذات صلة</h2>
+<ul>
+<li><a href="/dc-desk/guides/transmittal-log.html">سجل خطابات الإرسال: ماذا تسجل وكيف ترقّم (بالإنجليزية)</a></li>
+<li><a href="/dc-desk/guides/">كل الأدلة والأدوات المجانية</a></li>
+</ul>
+</div>
+</main>
+<footer>
+<p>DC Desk تصنع قوالب وأدوات للتحكم في مستندات المشروعات، بالعربية والإنجليزية. <a href="https://payhip.com/DCDesk">المتجر</a> &middot; <a href="https://www.etsy.com/shop/DCDeskStudio">Etsy</a> &middot; <a href="https://www.youtube.com/@DCDesk">YouTube</a></p>
+<p>الأمثلة المستخدمة بأكواد مشروعات وشركات مُختلقة. لا تظهر أي بيانات مشروع حقيقية في هذه الصفحة.</p>
+</footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","inLanguage":"ar","headline":"ترقيم المستندات: نظام يصمد أمام التدقيق","description":"أجزاء رقم المستند، والقواعد السبع التي تحفظه فريداً، وملاحظات للمشروعات العربية، وكيف تصلح نظاماً اختلطت فيه الأرقام.","author":{"@type":"Organization","name":"DC Desk"},"publisher":{"@type":"Organization","name":"DC Desk"},"mainEntityOfPage":"https://dcdesk-hq.github.io/dc-desk/guides/ar-document-numbering.html"}
+</script>
+</body>
+</html>
